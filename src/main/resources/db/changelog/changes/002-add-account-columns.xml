@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="2" author="SunilKumar">
+        <addColumn tableName="transaction">
+            <column name="from_account_account_no" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <addColumn tableName="transaction">
+            <column name="to_account_account_no" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+
+        <!-- Add foreign key constraints to ensure referential integrity -->
+        <addForeignKeyConstraint baseTableName="transaction"
+                                 baseColumnNames="from_account_account_no"
+                                 constraintName="fk_from_account"
+                                 referencedTableName="account"
+                                 referencedColumnNames="account_no"/>
+
+        <addForeignKeyConstraint baseTableName="transaction"
+                                 baseColumnNames="to_account_account_no"
+                                 constraintName="fk_to_account"
+                                 referencedTableName="account"
+                                 referencedColumnNames="account_no"/>
+    </changeSet>
+</databaseChangeLog>
